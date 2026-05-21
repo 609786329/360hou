@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>360° 全景图预览工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="viewer" id="viewer">
+        <canvas id="panoCanvas" aria-label="360°全景图预览画布"></canvas>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-badge">360°</div>
+          <h1>全景图预览</h1>
+          <label class="upload-button primary" for="imageInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="M17 8 12 3 7 8" />
+              <path d="M12 3v12" />
+            </svg>
+            上传图片
+          </label>
+        </div>
+
+        <div class="image-status" id="imageStatus">演示画面</div>
+      </main>
+
+      <aside class="control-panel" aria-label="全景图控制面板">
+        <div class="toolbar">
+          <input id="imageInput" type="file" accept="image/*" />
+          <label class="icon-text-button" for="imageInput" title="上传图片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="M17 8 12 3 7 8" />
+              <path d="M12 3v12" />
+            </svg>
+            上传
+          </label>
+
+          <button class="icon-button" id="playToggle" type="button" title="暂停" aria-label="暂停自动旋转">
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14" />
+              <path d="M16 5v14" />
+            </svg>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 5 11 7-11 7Z" />
+            </svg>
+          </button>
+
+          <button class="icon-button" id="resetView" type="button" title="重置视角" aria-label="重置视角">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 3v6h6" />
+            </svg>
+          </button>
+
+          <button class="icon-button" id="fullScreen" type="button" title="全屏" aria-label="进入全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+              <path d="M21 16v3a2 2 0 0 1-2 2h-3" />
+              <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <label for="speed">速度</label>
+            <output id="speedValue" for="speed">8°/s</output>
+          </div>
+          <input id="speed" type="range" min="0" max="60" step="1" value="8" />
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <label for="brightness">亮度</label>
+            <output id="brightnessValue" for="brightness">100%</output>
+          </div>
+          <input id="brightness" type="range" min="40" max="180" step="1" value="100" />
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <label for="contrast">对比度</label>
+            <output id="contrastValue" for="contrast">100%</output>
+          </div>
+          <input id="contrast" type="range" min="40" max="180" step="1" value="100" />
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <label for="saturation">饱和度</label>
+            <output id="saturationValue" for="saturation">100%</output>
+          </div>
+          <input id="saturation" type="range" min="0" max="220" step="1" value="100" />
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <label for="sharpness">锐化</label>
+            <output id="sharpnessValue" for="sharpness">0%</output>
+          </div>
+          <input id="sharpness" type="range" min="0" max="100" step="1" value="0" />
+        </div>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
